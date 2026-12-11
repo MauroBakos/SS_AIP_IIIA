@@ -1,0 +1,10 @@
+<svg width="320" height="64" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OravaServis — Mobilný IT a elektro servis (svetlá verzia)">
+  <!-- Hexagon frame (#18181B) -->
+  <path d="M32 7L54 19.5V44.5L32 57L10 44.5V19.5L32 7Z" fill="#18181B"/>
+  <!-- Precision volt impulse (#F59E0B) -->
+  <path d="M35.5 16L22 34.5H31.5L28.5 48L42 29.5H32.5L35.5 16Z" fill="#F59E0B"/>
+  <!-- Brand wordmark -->
+  <text x="72" y="34" fill="#18181B" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.6">OravaServis</text>
+  <!-- Subtitle -->
+  <text x="73" y="51" fill="#52525B" font-family="'IBM Plex Mono', 'Consolas', monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">MOBILNÝ IT &amp; ELEKTRO SERVIS</text>
+</svg>

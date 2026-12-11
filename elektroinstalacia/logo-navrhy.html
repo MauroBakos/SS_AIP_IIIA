@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porovnanie 3 vizuálnych smerov loga — DESIGN.md</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --shell-bg: #eef1f4;
+      --shell-surface: #ffffff;
+      --shell-ink: #111827;
+      --shell-muted: #4b5563;
+      --shell-border: #d1d5db;
+      --shell-accent: #1e4d40;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--shell-bg);
+      color: var(--shell-ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--shell-border);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-block p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--shell-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--shell-muted);
+      padding: 0 6px;
+    }
+
+    .brand-input {
+      border: 1px solid var(--shell-border);
+      background: #ffffff;
+      color: var(--shell-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      width: 148px;
+    }
+
+    .brand-input.subtitle-input {
+      width: 180px;
+      font-weight: 500;
+    }
+
+    .btn-toggle {
+      border: 0;
+      background: transparent;
+      color: var(--shell-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .btn-toggle.active {
+      background: #ffffff;
+      color: var(--shell-ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .brief-banner {
+      background: #ffffff;
+      border: 1px solid var(--shell-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .brief-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brief-pill {
+      background: #f3f4f6;
+      color: #1f2937;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid #e5e7eb;
+    }
+
+    .directions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .directions-grid.stacked {
+      grid-template-columns: minmax(0, 960px);
+      justify-content: center;
+    }
+
+    @media (max-width: 1180px) {
+      .directions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dir-card {
+      background: #ffffff;
+      border: 1px solid var(--shell-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(17, 24, 39, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dir-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .dir-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      margin-bottom: 6px;
+    }
+
+    .dir-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .dir-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--shell-muted);
+    }
+
+    .section-pad {
+      padding: 18px 22px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .section-pad:last-child {
+      border-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #6b7280;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Logo Showcase Stage */
+    .logo-stage {
+      border-radius: 12px;
+      padding: 28px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 144px;
+      transition: background 180ms ease, border-color 180ms ease;
+      position: relative;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+    }
+
+    .logo-wordmark-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .logo-name {
+      font-size: 27px;
+      letter-spacing: -0.025em;
+    }
+
+    .logo-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    .micro-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .micro-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #fafafa;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .favicon-chip {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mini Website Preview (per zadanie.md) */
+    .web-mockup {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    .web-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .web-nav-links {
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .web-phone {
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .web-hero {
+      padding: 18px 16px;
+    }
+
+    .web-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      margin-bottom: 10px;
+    }
+
+    .web-hero h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      line-height: 1.22;
+    }
+
+    .web-hero p {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .web-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .web-cta {
+      border: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 14px;
+      cursor: pointer;
+    }
+
+    .web-service-sample {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    /* Swatches & Tokens */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 9px;
+      border: 1px solid #e5e7eb;
+      border-radius: 9px;
+      background: #ffffff;
+    }
+
+    .swatch-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .swatch-meta {
+      min-width: 0;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .swatch-token {
+      font-weight: 700;
+      color: #111827;
+      display: block;
+    }
+
+    .swatch-hex {
+      font-family: "JetBrains Mono", monospace;
+      color: #6b7280;
+      font-size: 10.5px;
+    }
+
+    .typo-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .token-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .token-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      background: #f3f4f6;
+      color: #374151;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .rationale-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: #374151;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* DESIGN.md Spec Drawer */
+    details.spec-details {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+
+    details.spec-details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f2937;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.spec-details pre {
+      margin: 10px 0 0;
+      padding: 10px;
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      line-height: 1.45;
+      overflow-x: auto;
+      max-height: 260px;
+    }
+
+    /* Comparison Table */
+    .compare-card {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid var(--shell-border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 4px 20px rgba(17, 24, 39, 0.04);
+    }
+
+    .compare-card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b7280;
+      background: #f9fafb;
+    }
+
+    /* Direction-specific styles */
+    /* Smer 1: Oravsky Majster */
+    .d1 {
+      --p: #1E4D40;
+      --on-p: #FFFFFF;
+      --s: #4A5D57;
+      --t: #B84E14;
+      --on-t: #FFFFFF;
+      --surf: #FAF8F4;
+      --on-surf: #1A2421;
+      --card: #FFFFFF;
+      --bdr: #E3DDD2;
+      --f-head: "Plus Jakarta Sans", sans-serif;
+      --f-body: "Plus Jakarta Sans", sans-serif;
+      --f-mono: "JetBrains Mono", monospace;
+    }
+
+    /* Smer 2: Cisty Signal */
+    .d2 {
+      --p: #0F4C81;
+      --on-p: #FFFFFF;
+      --s: #475569;
+      --t: #0F766E;
+      --on-t: #FFFFFF;
+      --surf: #F8FAFC;
+      --on-surf: #0F172A;
+      --card: #FFFFFF;
+      --bdr: #CBD5E1;
+      --f-head: "Outfit", sans-serif;
+      --f-body: "Inter", sans-serif;
+      --f-mono: "Inter", sans-serif;
+    }
+
+    /* Smer 3: Presny Impulz */
+    .d3 {
+      --p: #18181B;
+      --on-p: #FFFFFF;
+      --s: #52525B;
+      --t: #F59E0B;
+      --on-t: #18181B;
+      --surf: #F4F4F5;
+      --on-surf: #18181B;
+      --card: #FFFFFF;
+      --bdr: #D4D4D8;
+      --f-head: "Space Grotesk", sans-serif;
+      --f-body: "DM Sans", sans-serif;
+      --f-mono: "IBM Plex Mono", monospace;
+    }
+
+    /* Stage mode overrides */
+    .stage-light .logo-stage {
+      background: var(--surf);
+      color: var(--on-surf);
+      border: 1px solid var(--bdr);
+    }
+
+    .stage-dark .logo-stage {
+      background: var(--p);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .d3.stage-dark .logo-stage {
+      background: #18181B;
+    }
+
+    .stage-mono .logo-stage {
+      background: #ffffff;
+      color: #111111;
+      border: 1px dashed #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-block">
+        <h1>3 vizuálne smery loga &amp; DESIGN.md systémy</h1>
+        <p>Vychádza zo <code>zadanie.md</code> a <code>positioning.md</code> — Mobilný IT / elektro servis na Orave</p>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label">Názov:</span>
+          <input id="brandNameInput" class="brand-input" type="text" value="OravaServis" maxlength="20" aria-label="Názov firmy" />
+          <input id="brandSubInput" class="brand-input subtitle-input" type="text" value="Mobilný IT & elektro servis" maxlength="32" aria-label="Podtitul firmy" />
+        </div>
+
+        <div class="control-group" role="group" aria-label="Pozadie loga">
+          <span class="control-label">Test loga:</span>
+          <button class="btn-toggle active" data-stage="stage-light">Svetlé (Web)</button>
+          <button class="btn-toggle" data-stage="stage-dark">Tmavé (Auto/Tričko)</button>
+          <button class="btn-toggle" data-stage="stage-mono">ČB (Faktúra)</button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Rozloženie">
+          <button class="btn-toggle active" data-layout="grid">3 stĺpce</button>
+          <button class="btn-toggle" data-layout="stacked">Pod sebou</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="brief-banner">
+      <div>
+        <strong>Zadanie &amp; Positioning z projektu:</strong>
+        <em>„Váš IT technik priamo doma – bez odpájania káblov, bez žargónu a s cenou vopred.“</em>
+      </div>
+      <div class="brief-pills">
+        <span class="brief-pill">Pôsobnosť: Orava (výjazd k zákazníkovi)</span>
+        <span class="brief-pill">Charakter: ľudský • prehľadný • dôveryhodný</span>
+        <span class="brief-pill">Špecifikácia: google-labs-code/design.md (alpha)</span>
+      </div>
+    </div>
+
+    <section id="directionsGrid" class="directions-grid">
+
+      <!-- =========================================================
+           SMER 1: ORAVSKY MAJSTER
+           ========================================================= -->
+      <article class="dir-card d1 stage-light">
+        <div class="dir-header">
+          <div>
+            <span class="dir-tag" style="background:#E6EFEA; color:#1E4D40;">Smer 01 • Ľudský a lokálny</span>
+            <h2>Oravský Majster</h2>
+            <p>Teplé remeselnícke zázemie, pokoj a dôvera bez chladného IT žargónu.</p>
+          </div>
+        </div>
+
+        <div class="section-pad">
+          <div class="section-label">
+            <span>Návrh loga (Domček + Spoj + Signál)</span>
+            <span>Plus Jakarta Sans</span>
+          </div>
+
+          <div class="logo-stage" id="stage-1">
+            <div class="logo-lockup" style="font-family: var(--f-head);">
+              <!-- SVG Logo 1 -->
+              <svg class="logo-svg" data-dir="1" width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Smer 1">
+                <!-- House / Shield body -->
+                <path class="svg-primary-stroke" d="M12 29L32 13L52 29V46C52 50.4183 48.4183 54 44 54H20C15.5817 54 12 50.4183 12 46V29Z" stroke="#1E4D40" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Warm signal / circuit arcs -->
+                <path class="svg-accent-stroke" d="M23 36C25.4 33.4 28.5 32 32 32C35.5 32 38.6 33.4 41 36" stroke="#B84E14" stroke-width="4" stroke-linecap="round"/>
+                <path class="svg-primary-stroke" d="M27.5 41.5C28.8 40.2 30.3 39.5 32 39.5C33.7 39.5 35.2 40.2 36.5 41.5" stroke="#1E4D40" stroke-width="3.8" stroke-linecap="round"/>
+                <!-- Core terminal dot -->
+                <circle class="svg-accent-fill" cx="32" cy="47" r="3.4" fill="#B84E14"/>
+              </svg>
+              <div class="logo-wordmark-wrap">
+                <span class="logo-name js-brand-name" style="font-weight: 800;">OravaServis</span>
+                <span class="logo-sub js-brand-sub" style="font-weight: 600;">Mobilný IT &amp; elektro servis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="micro-row">
+            <div class="micro-box">
+              <div class="favicon-chip" style="background:#1E4D40; border-radius:8px;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                  <path d="M12 29L32 13L52 29V46C52 50.4183 48.4183 54 44 54H20C15.5817 54 12 50.4183 12 46V29Z" stroke="#FAF8F4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23 36C25.4 33.4 28.5 32 32 32C35.5 32 38.6 33.4 41 36" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="32" cy="46.5" r="4" fill="#F59E0B"/>
+                </svg>
+              </div>
+              <span>Favicon 32px</span>
+            </div>
+            <div class="micro-box">
+              <div class="favicon-chip" style="background:#FAF8F4; border:1px solid #E3DDD2; border-radius:9999px;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                  <path d="M12 29L32 13L52 29V46C52 50.4183 48.4183 54 44 54H20C15.5817 54 12 50.4183 12 46V29Z" stroke="#1E4D40" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="32" cy="46.5" r="4.5" fill="#B84E14"/>
+                </svg>
+              </div>
+              <span>Pečiatka / Profil</span>
+            </div>
+            <div class="micro-box">
+              <strong style="color:#1E4D40; font-family:var(--f-head);">12px</strong>
+              <span>Mäkký rádius</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Web Preview -->
+        <div class="section-pad">
+          <div class="section-label">
+            <span>Ukážka na webe (zadanie.md)</span>
+            <span>WCAG AAA / AA</span>
+          </div>
+          <div class="web-mockup" style="background:var(--surf); color:var(--on-surf); border-color:var(--bdr); font-family:var(--f-body);">
+            <div class="web-nav" style="background:#FFFFFF;">
+              <strong class="js-brand-name" style="color:var(--p); font-family:var(--f-head);">OravaServis</strong>
+              <span class="web-nav-links"><span>Služby</span><span>Cenník</span></span>
+              <span class="web-phone" style="color:var(--t); font-family:var(--f-mono);">0905 123 456</span>
+            </div>
+            <div class="web-hero">
+              <span class="web-badge" style="background:#E6EFEA; color:#1E4D40; border-radius:9999px;">Výjazd na celej Orave</span>
+              <h3 style="font-family:var(--f-head);">Váš technik priamo doma — s cenou vopred.</h3>
+              <p style="color:var(--s);">Vyriešime pomalý notebook, Wi-Fi aj kabeláž ľudskou rečou. Bez zbytočného odpájania.</p>
+              <div class="web-actions">
+                <button class="web-cta" style="background:var(--t); color:var(--on-t); border-radius:12px; font-family:var(--f-head);">Požiadať o opravu</button>
+                <span style="font-size:11px; color:var(--p); font-weight:600;">Diagnostika zdarma pri oprave</span>
+              </div>
+              <div class="web-service-sample" style="background:#FFFFFF; border:1px solid var(--bdr); border-radius:12px;">
+                <div>
+                  <strong>Vyčistenie a zrýchlenie PC</strong>
+                  <div style="font-size:11px; color:var(--s);">Hluk, prehrievanie, pomalý štart</div>
+                </div>
+                <strong style="font-family:var(--f-mono); color:var(--p);">od 29 €</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESIGN.md Tokens -->
+        <div class="section-pad">
+          <div class="section-label">
+            <span>DESIGN.md tokeny</span>
+            <span><code>smer-1-oravsky-majster.DESIGN.md</code></span>
+          </div>
+          <div class="swatches">
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#1E4D40;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.primary</span>
+                <span class="swatch-hex">#1E4D40 (9.59:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#B84E14;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.tertiary</span>
+                <span class="swatch-hex">#B84E14 (5.08:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#4A5D57;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.secondary</span>
+                <span class="swatch-hex">#4A5D57 (6.61:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#FAF8F4;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.surface</span>
+                <span class="swatch-hex">#FAF8F4 (15.02:1)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="token-pills">
+            <span class="token-pill">Head: Plus Jakarta Sans</span>
+            <span class="token-pill">Mono: JetBrains Mono</span>
+            <span class="token-pill">rounded.md: 12px</span>
+            <span class="token-pill">motion: 180ms ease-out</span>
+          </div>
+
+          <ul class="rationale-list" style="margin-top:12px;">
+            <li><strong>Prečo funguje:</strong> Odlišuje sa od studených modrých IT webov; pôsobí ako poctivý domáci majster.</li>
+            <li><strong>Silné stránky:</strong> Najpriateľskejší dojem pre rodiny, seniorov a malé prevádzky na Orave.</li>
+          </ul>
+
+          <details class="spec-details">
+            <summary>Zobraziť YAML hlavičku &amp; tokeny (DESIGN.md) ▾</summary>
+<pre>version: alpha
+name: "Smer 1: Oravský Majster"
+colors:
+  primary: "#1E4D40"
+  on-primary: "#FFFFFF"
+  secondary: "#4A5D57"
+  tertiary: "#B84E14"
+  on-tertiary: "#FFFFFF"
+  surface: "#FAF8F4"
+  on-surface: "#1A2421"
+typography:
+  headline-display: { fontFamily: "Plus Jakarta Sans", fontSize: 40px, fontWeight: 700 }
+  body-md: { fontFamily: "Plus Jakarta Sans", fontSize: 16px, fontWeight: 400 }
+  mono-price: { fontFamily: "JetBrains Mono", fontSize: 15px, fontWeight: 600 }
+rounded: { sm: 6px, md: 12px, lg: 20px, full: 9999px }
+spacing: { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 48px }</pre>
+          </details>
+        </div>
+      </article>
+
+
+      <!-- =========================================================
+           SMER 2: CISTY SIGNAL
+           ========================================================= -->
+      <article class="dir-card d2 stage-light">
+        <div class="dir-header">
+          <div>
+            <span class="dir-tag" style="background:#E0F2FE; color:#0F4C81;">Smer 02 • Prehľadný a vzdušný</span>
+            <h2>Čistý Signál</h2>
+            <p>Severská čistota, maximálna čitateľnosť na mobile a pokojná istota funkčného signálu.</p>
+          </div>
+        </div>
+
+        <div class="section-pad">
+          <div class="section-label">
+            <span>Návrh loga (Otvorený okruh + Stavový bod)</span>
+            <span>Outfit + Inter</span>
+          </div>
+
+          <div class="logo-stage" id="stage-2">
+            <div class="logo-lockup" style="font-family: var(--f-head);">
+              <!-- SVG Logo 2 -->
+              <svg class="logo-svg" data-dir="2" width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Smer 2">
+                <!-- Outer open signal ring (270 deg) -->
+                <path class="svg-primary-stroke" d="M48.97 19.03C44.87 14.12 38.79 11 32 11C19.85 11 10 20.85 10 33C10 45.15 19.85 55 32 55C44.15 55 54 45.15 54 33" stroke="#0F4C81" stroke-width="4.8" stroke-linecap="round"/>
+                <!-- Inner balanced wave / trace -->
+                <path class="svg-accent-stroke" d="M41.5 24.5C39.06 22.32 35.69 21 32 21C25.37 21 20 26.37 20 33C20 39.63 25.37 45 32 45C36.93 45 41.16 42.03 43.01 37.78" stroke="#0F766E" stroke-width="4.2" stroke-linecap="round"/>
+                <!-- Healthy center node + outgoing trace -->
+                <circle class="svg-accent-fill" cx="32" cy="33" r="4.8" fill="#0F766E"/>
+                <path class="svg-primary-stroke" d="M46 33H54" stroke="#0F4C81" stroke-width="4.8" stroke-linecap="round"/>
+              </svg>
+              <div class="logo-wordmark-wrap">
+                <span class="logo-name js-brand-name" style="font-weight: 700;">OravaServis</span>
+                <span class="logo-sub js-brand-sub" style="font-weight: 500;">Mobilný IT &amp; elektro servis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="micro-row">
+            <div class="micro-box">
+              <div class="favicon-chip" style="background:#0F4C81; border-radius:8px;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                  <path d="M48.97 19.03C44.87 14.12 38.79 11 32 11C19.85 11 10 20.85 10 33C10 45.15 19.85 55 32 55C44.15 55 54 45.15 54 33" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="32" cy="33" r="6" fill="#2DD4BF"/>
+                </svg>
+              </div>
+              <span>Favicon 32px</span>
+            </div>
+            <div class="micro-box">
+              <div class="favicon-chip" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:9999px;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                  <path d="M48.97 19.03C44.87 14.12 38.79 11 32 11C19.85 11 10 20.85 10 33C10 45.15 19.85 55 32 55C44.15 55 54 45.15 54 33" stroke="#0F4C81" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="32" cy="33" r="6" fill="#0F766E"/>
+                </svg>
+              </div>
+              <span>Pečiatka / Profil</span>
+            </div>
+            <div class="micro-box">
+              <strong style="color:#0F4C81; font-family:var(--f-head);">8px</strong>
+              <span>Čistý rádius</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Web Preview -->
+        <div class="section-pad">
+          <div class="section-label">
+            <span>Ukážka na webe (zadanie.md)</span>
+            <span>WCAG AAA / AA</span>
+          </div>
+          <div class="web-mockup" style="background:var(--surf); color:var(--on-surf); border-color:var(--bdr); font-family:var(--f-body);">
+            <div class="web-nav" style="background:#FFFFFF;">
+              <strong class="js-brand-name" style="color:var(--p); font-family:var(--f-head);">OravaServis</strong>
+              <span class="web-nav-links"><span>Služby</span><span>Cenník</span></span>
+              <span class="web-phone" style="color:var(--p);">0905 123 456</span>
+            </div>
+            <div class="web-hero">
+              <span class="web-badge" style="background:var(--t); color:var(--on-t); border-radius:9999px;">Diagnostika zdarma pri oprave</span>
+              <h3 style="font-family:var(--f-head);">Bez odpájania káblov. Cena jasná vopred.</h3>
+              <p style="color:var(--s);">Stabilná Wi-Fi v celom dome, rýchlejší počítač aj záchrana dát na jednom mieste.</p>
+              <div class="web-actions">
+                <button class="web-cta" style="background:var(--p); color:var(--on-p); border-radius:8px; font-family:var(--f-body);">Požiadať o diagnostiku</button>
+                <span style="font-size:11px; color:var(--s); font-weight:500;">3 jednoduché kroky →</span>
+              </div>
+              <div class="web-service-sample" style="background:#FFFFFF; border:1px solid var(--bdr); border-radius:10px;">
+                <div>
+                  <strong>Vypadávajúca Wi-Fi &amp; sieť</strong>
+                  <div style="font-size:11px; color:var(--s);">Meranie signálu a nastavenie na mieste</div>
+                </div>
+                <strong style="color:var(--p);">od 25 €</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESIGN.md Tokens -->
+        <div class="section-pad">
+          <div class="section-label">
+            <span>DESIGN.md tokeny</span>
+            <span><code>smer-2-cisty-signal.DESIGN.md</code></span>
+          </div>
+          <div class="swatches">
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#0F4C81;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.primary</span>
+                <span class="swatch-hex">#0F4C81 (8.86:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#0F766E;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.tertiary</span>
+                <span class="swatch-hex">#0F766E (5.47:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#475569;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.secondary</span>
+                <span class="swatch-hex">#475569 (7.24:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#F8FAFC;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.surface</span>
+                <span class="swatch-hex">#F8FAFC (17.06:1)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="token-pills">
+            <span class="token-pill">Head: Outfit</span>
+            <span class="token-pill">Body: Inter</span>
+            <span class="token-pill">rounded.md: 8px</span>
+            <span class="token-pill">motion: 150ms ease-out</span>
+          </div>
+
+          <ul class="rationale-list" style="margin-top:12px;">
+            <li><strong>Prečo funguje:</strong> Najvyššia vzdušnosť a čistota (inšpirácia <code>irevive.sk</code> / <code>slovit.sk</code>).</li>
+            <li><strong>Silné stránky:</strong> Okamžitá prehľadnosť na mobile, tyrkysová posilňuje garanciu „všetko funguje“.</li>
+          </ul>
+
+          <details class="spec-details">
+            <summary>Zobraziť YAML hlavičku &amp; tokeny (DESIGN.md) ▾</summary>
+<pre>version: alpha
+name: "Smer 2: Čistý Signál"
+colors:
+  primary: "#0F4C81"
+  on-primary: "#FFFFFF"
+  secondary: "#475569"
+  tertiary: "#0F766E"
+  on-tertiary: "#FFFFFF"
+  surface: "#F8FAFC"
+  on-surface: "#0F172A"
+typography:
+  headline-display: { fontFamily: "Outfit", fontSize: 42px, fontWeight: 700 }
+  body-md: { fontFamily: "Inter", fontSize: 16px, fontWeight: 400 }
+  label-md: { fontFamily: "Inter", fontSize: 13px, fontWeight: 600 }
+rounded: { sm: 4px, md: 8px, lg: 14px, full: 9999px }
+spacing: { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 48px }</pre>
+          </details>
+        </div>
+      </article>
+
+
+      <!-- =========================================================
+           SMER 3: PRESNY IMPULZ
+           ========================================================= -->
+      <article class="dir-card d3 stage-light">
+        <div class="dir-header">
+          <div>
+            <span class="dir-tag" style="background:#FEF3C7; color:#18181B;">Smer 03 • Technická precíznosť</span>
+            <h2>Presný Impulz</h2>
+            <p>Vysoký kontrast pre rýchly výjazd, opravy hardvéru, elektro a malé firmy.</p>
+          </div>
+        </div>
+
+        <div class="section-pad">
+          <div class="section-label">
+            <span>Návrh loga (Modulárna svorka + Impulz)</span>
+            <span>Space Grotesk + DM Sans</span>
+          </div>
+
+          <div class="logo-stage" id="stage-3">
+            <div class="logo-lockup" style="font-family: var(--f-head);">
+              <!-- SVG Logo 3 -->
+              <svg class="logo-svg" data-dir="3" width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Smer 3">
+                <!-- Precision chamfered hexagon frame -->
+                <path class="svg-primary-fill" d="M32 7L54 19.5V44.5L32 57L10 44.5V19.5L32 7Z" fill="#18181B"/>
+                <!-- Precision volt impulse bolt / data path -->
+                <path class="svg-accent-fill" d="M35.5 16L22 34.5H31.5L28.5 48L42 29.5H32.5L35.5 16Z" fill="#F59E0B"/>
+              </svg>
+              <div class="logo-wordmark-wrap">
+                <span class="logo-name js-brand-name" style="font-weight: 700;">OravaServis</span>
+                <span class="logo-sub js-brand-sub" style="font-weight: 600;">Mobilný IT &amp; elektro servis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="micro-row">
+            <div class="micro-box">
+              <div class="favicon-chip" style="background:#18181B; border-radius:6px;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                  <path d="M35.5 14L20 35H31.5L28 50L44 29H32.5L35.5 14Z" fill="#F59E0B"/>
+                </svg>
+              </div>
+              <span>Favicon 32px</span>
+            </div>
+            <div class="micro-box">
+              <div class="favicon-chip" style="background:#F59E0B; border-radius:6px;">
+                <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                  <path d="M35.5 14L20 35H31.5L28 50L44 29H32.5L35.5 14Z" fill="#18181B"/>
+                </svg>
+              </div>
+              <span>Polep auta / Bunda</span>
+            </div>
+            <div class="micro-box">
+              <strong style="color:#18181B; font-family:var(--f-head);">6px</strong>
+              <span>Inžiniersky rádius</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Web Preview -->
+        <div class="section-pad">
+          <div class="section-label">
+            <span>Ukážka na webe (zadanie.md)</span>
+            <span>WCAG AAA (8.25:1+)</span>
+          </div>
+          <div class="web-mockup" style="background:var(--surf); color:var(--on-surf); border-color:var(--bdr); font-family:var(--f-body);">
+            <div class="web-nav" style="background:#FFFFFF;">
+              <strong class="js-brand-name" style="color:var(--p); font-family:var(--f-head);">OravaServis</strong>
+              <span class="web-nav-links"><span>Služby</span><span>Cenník</span></span>
+              <span class="web-phone" style="color:var(--p); font-family:var(--f-mono);">0905 123 456</span>
+            </div>
+            <div class="web-hero">
+              <span class="web-badge" style="background:var(--p); color:var(--on-p); border-radius:4px; font-family:var(--f-mono); font-size:10px;">01 / RÝCHLY VÝJAZD ORAVA</span>
+              <h3 style="font-family:var(--f-head);">Technika späť v kondícii. Bez čakania v predajni.</h3>
+              <p style="color:var(--s);">Opravy PC, elektro-hardvéru aj firemných sietí priamo na mieste. Vždy úprimne povieme, či sa oprava oplatí.</p>
+              <div class="web-actions">
+                <button class="web-cta" style="background:var(--t); color:var(--on-t); border-radius:6px; font-family:var(--f-head); font-weight:700;">Objednať výjazd technika</button>
+                <span style="font-size:11px; color:var(--s); font-family:var(--f-mono);">Záruka na prácu</span>
+              </div>
+              <div class="web-service-sample" style="background:#FFFFFF; border:1.5px solid var(--bdr); border-radius:6px;">
+                <div>
+                  <strong>Pomoc pre menšie firmy &amp; siete</strong>
+                  <div style="font-size:11px; color:var(--s);">Kabeláž, router, zálohovanie, tlačiarne</div>
+                </div>
+                <strong style="font-family:var(--f-mono); background:#FEF3C7; padding:3px 7px; border-radius:4px;">od 35 €</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESIGN.md Tokens -->
+        <div class="section-pad">
+          <div class="section-label">
+            <span>DESIGN.md tokeny</span>
+            <span><code>smer-3-presny-impulz.DESIGN.md</code></span>
+          </div>
+          <div class="swatches">
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#18181B;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.primary</span>
+                <span class="swatch-hex">#18181B (17.72:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#F59E0B;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.tertiary</span>
+                <span class="swatch-hex">#F59E0B (8.25:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#52525B;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.secondary</span>
+                <span class="swatch-hex">#52525B (7.03:1)</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#F4F4F5;"></span>
+              <div class="swatch-meta">
+                <span class="swatch-token">colors.surface</span>
+                <span class="swatch-hex">#F4F4F5 (16.12:1)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="token-pills">
+            <span class="token-pill">Head: Space Grotesk</span>
+            <span class="token-pill">Body: DM Sans</span>
+            <span class="token-pill">rounded.md: 6px</span>
+            <span class="token-pill">motion: 120ms snap</span>
+          </div>
+
+          <ul class="rationale-list" style="margin-top:12px;">
+            <li><strong>Prečo funguje:</strong> Najvýraznejšia silueta loga — funguje rovnako dobre na 16px favicone aj na boku dodávky.</li>
+            <li><strong>Silné stránky:</strong> Okamžite spája svet elektroinštalácie/napájania a IT servisu.</li>
+          </ul>
+
+          <details class="spec-details">
+            <summary>Zobraziť YAML hlavičku &amp; tokeny (DESIGN.md) ▾</summary>
+<pre>version: alpha
+name: "Smer 3: Presný Impulz"
+colors:
+  primary: "#18181B"
+  on-primary: "#FFFFFF"
+  secondary: "#52525B"
+  tertiary: "#F59E0B"
+  on-tertiary: "#18181B"
+  surface: "#F4F4F5"
+  on-surface: "#18181B"
+typography:
+  headline-display: { fontFamily: "Space Grotesk", fontSize: 42px, fontWeight: 700 }
+  body-md: { fontFamily: "DM Sans", fontSize: 16px, fontWeight: 400 }
+  label-md: { fontFamily: "IBM Plex Mono", fontSize: 12px, fontWeight: 600 }
+rounded: { sm: 2px, md: 6px, lg: 10px, full: 9999px }
+spacing: { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 48px }</pre>
+          </details>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section class="compare-card">
+      <h2>Rýchle rozhodovacie porovnanie podľa positioning.md</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kritérium</th>
+              <th>Smer 1: Oravský Majster</th>
+              <th>Smer 2: Čistý Signál</th>
+              <th>Smer 3: Presný Impulz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Emocionálny dojem</strong></td>
+              <td>Teplý, ľudský, remeselný („príde sused odborník“)</td>
+              <td>Čistý, pokojný, transparentný („všetko jasné vopred“)</td>
+              <td>Rýchly, technicky sebavedomý („vyriešime hneď“)</td>
+            </tr>
+            <tr>
+              <td><strong>Symbolika loga</strong></td>
+              <td>Domov + Wi-Fi/káblové vlny + kontaktný bod</td>
+              <td>Neprerušovaný signál + stav „systém v poriadku“</td>
+              <td>Šesťhranná svorka / modul + elektrický/dátový impulz</td>
+            </tr>
+            <tr>
+              <td><strong>Najlepšie využitie v praxi</strong></td>
+              <td>Domácnosti, rodiny, seniori, lokálna dôvera na Orave</td>
+              <td>Web s orientačným cenníkom a rýchlym mobilným formulárom</td>
+              <td>Kombinácia IT + elektroinštalácia, polepy áut, firemní klienti</td>
+            </tr>
+            <tr>
+              <td><strong>Paleta &amp; Kontrast</strong></td>
+              <td>Jedľa <code>#1E4D40</code> + Medená <code>#B84E14</code> na krémovej</td>
+              <td>Kobalt <code>#0F4C81</code> + Tyrkys <code>#0F766E</code> na dennej bielej</td>
+              <td>Grafit <code>#18181B</code> + Jantár <code>#F59E0B</code> na sivej</td>
+            </tr>
+            <tr>
+              <td><strong>Súbor špecifikácie</strong></td>
+              <td><code>designs/smer-1-oravsky-majster.DESIGN.md</code></td>
+              <td><code>designs/smer-2-cisty-signal.DESIGN.md</code></td>
+              <td><code>designs/smer-3-presny-impulz.DESIGN.md</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const cards = document.querySelectorAll(".dir-card");
+      const grid = document.getElementById("directionsGrid");
+      const brandInput = document.getElementById("brandNameInput");
+      const subInput = document.getElementById("brandSubInput");
+
+      function updateBrandText() {
+        const name = brandInput.value.trim() || "OravaServis";
+        const sub = subInput.value.trim() || "Mobilný IT & elektro servis";
+        document.querySelectorAll(".js-brand-name").forEach(el => {
+          el.textContent = name;
+        });
+        document.querySelectorAll(".js-brand-sub").forEach(el => {
+          el.textContent = sub;
+        });
+      }
+
+      brandInput.addEventListener("input", updateBrandText);
+      subInput.addEventListener("input", updateBrandText);
+
+      function recolorSvgs(mode) {
+        document.querySelectorAll(".logo-svg").forEach(svg => {
+          const dir = svg.getAttribute("data-dir");
+          const pStrokes = svg.querySelectorAll(".svg-primary-stroke");
+          const aStrokes = svg.querySelectorAll(".svg-accent-stroke");
+          const pFills = svg.querySelectorAll(".svg-primary-fill");
+          const aFills = svg.querySelectorAll(".svg-accent-fill");
+
+          if (mode === "stage-light") {
+            const p = dir === "1" ? "#1E4D40" : dir === "2" ? "#0F4C81" : "#18181B";
+            const a = dir === "1" ? "#B84E14" : dir === "2" ? "#0F766E" : "#F59E0B";
+            pStrokes.forEach(el => el.setAttribute("stroke", p));
+            aStrokes.forEach(el => el.setAttribute("stroke", a));
+            pFills.forEach(el => el.setAttribute("fill", p));
+            aFills.forEach(el => el.setAttribute("fill", a));
+          } else if (mode === "stage-dark") {
+            const a = dir === "1" ? "#F59E0B" : dir === "2" ? "#2DD4BF" : "#F59E0B";
+            pStrokes.forEach(el => el.setAttribute("stroke", "#FFFFFF"));
+            aStrokes.forEach(el => el.setAttribute("stroke", a));
+            pFills.forEach(el => el.setAttribute("fill", dir === "3" ? "#FFFFFF" : "#FFFFFF"));
+            aFills.forEach(el => el.setAttribute("fill", dir === "3" ? "#18181B" : a));
+          } else if (mode === "stage-mono") {
+            pStrokes.forEach(el => el.setAttribute("stroke", "#111111"));
+            aStrokes.forEach(el => el.setAttribute("stroke", "#111111"));
+            pFills.forEach(el => el.setAttribute("fill", "#111111"));
+            aFills.forEach(el => el.setAttribute("fill", dir === "3" ? "#FFFFFF" : "#111111"));
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-stage]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-stage]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const mode = btn.getAttribute("data-stage");
+          cards.forEach(c => {
+            c.classList.remove("stage-light", "stage-dark", "stage-mono");
+            c.classList.add(mode);
+          });
+          recolorSvgs(mode);
+        });
+      });
+
+      document.querySelectorAll("[data-layout]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-layout]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const layout = btn.getAttribute("data-layout");
+          grid.classList.toggle("stacked", layout === "stacked");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
